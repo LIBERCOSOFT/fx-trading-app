@@ -7,6 +7,8 @@ import { MailService } from 'src/mail/mail.service';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { ConfigService } from '@nestjs/config';
+import { WalletModule } from 'src/wallet/wallet.module';
+import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
   imports: [TypeOrmModule.forFeature([User]),
@@ -20,8 +22,10 @@ import { ConfigService } from '@nestjs/config';
       },
     }),
   }),
+    WalletModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, MailService],
+  providers: [AuthService, MailService, JwtStrategy],
+  exports: [AuthService, JwtModule],
 })
 export class AuthModule { }

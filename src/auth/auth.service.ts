@@ -9,6 +9,7 @@ import { MailService } from 'src/mail/mail.service';
 import { JwtService } from '@nestjs/jwt';
 import { VerifyOtpDto } from './dto/verifyOTP.dto';
 import { LoginDto } from './dto/login.dto';
+import { WalletService } from 'src/wallet/wallet.service';
 
 @Injectable()
 export class AuthService {
@@ -21,6 +22,7 @@ export class AuthService {
     @InjectRepository(User) private usersRepo: Repository<User>,
     private mailService: MailService,
     private jwtService: JwtService,
+    private readonly walletService: WalletService,
   ) { }
 
 
@@ -90,6 +92,8 @@ export class AuthService {
       otpExpiresAt: null,
     });
 
+    // Provision the NGN wallet row for this user
+    await this.walletService.initializeWallet(user.id);
 
     return {
       message: 'Email verified successfully. Welcome!',

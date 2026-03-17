@@ -20,6 +20,7 @@ async function bootstrap() {
         'JWT',
       )
       .addTag('Auth', 'User registration and email verification')
+      .addTag('Wallet', 'Wallet funding, balances and currency conversion')
       .build();
 
     const document = SwaggerModule.createDocument(app, config);

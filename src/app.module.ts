@@ -5,6 +5,8 @@ import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { databaseConfig, jwtConfig, mailConfig } from './config';
+import { WalletModule } from './wallet/wallet.module';
+import { TransactionsModule } from './transactions/transactions.module';
 
 @Module({
   imports: [
@@ -31,7 +33,9 @@ import { databaseConfig, jwtConfig, mailConfig } from './config';
         logging: config.get('NODE_ENV') === 'development',
       }),
     }),
-    AuthModule],
+    AuthModule,
+    WalletModule,
+    TransactionsModule],
   controllers: [AppController],
   providers: [AppService],
 })
