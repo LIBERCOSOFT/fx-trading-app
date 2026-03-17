@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { RegisterDto } from './dto/register.dto';
 import * as bcrypt from 'bcrypt';
 import { ConflictException } from '@nestjs/common';
+import { MailService } from 'src/mail/mail.service';
 
 @Injectable()
 export class AuthService {
@@ -15,6 +16,7 @@ export class AuthService {
 
   constructor(
     @InjectRepository(User) private usersRepo: Repository<User>,
+    private mailService: MailService,
   ) { }
 
 
@@ -42,9 +44,9 @@ export class AuthService {
     await this.usersRepo.save(user);
 
     // Send OTP — non-blocking; log error but don't fail registration
-    // this.mailService.sendOtp(user.email, otp, user.firstName ?? undefined).catch((err: any) => {
-    //   this.logger.error('Failed to send OTP email after registration', err);
-    // });
+    this.mailService.sendOtp(user.email, otp, user.firstName ?? 'User').catch((err: any) => {
+      this.logger.error('Failed to send OTP email after registration', err);
+    });
 
     return {
       message:
