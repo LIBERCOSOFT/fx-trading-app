@@ -4,14 +4,14 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { databaseConfig, mailConfig } from './config';
+import { databaseConfig, jwtConfig, mailConfig } from './config';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
-      load: [databaseConfig, mailConfig],
+      load: [databaseConfig, mailConfig, jwtConfig],
     }),
 
     TypeOrmModule.forRootAsync({

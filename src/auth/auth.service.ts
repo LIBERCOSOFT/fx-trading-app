@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 import { User } from './entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -6,6 +6,8 @@ import { RegisterDto } from './dto/register.dto';
 import * as bcrypt from 'bcrypt';
 import { ConflictException } from '@nestjs/common';
 import { MailService } from 'src/mail/mail.service';
+import { JwtService } from '@nestjs/jwt';
+import { VerifyOtpDto } from './dto/verifyOTP.dto';
 
 @Injectable()
 export class AuthService {
@@ -17,6 +19,7 @@ export class AuthService {
   constructor(
     @InjectRepository(User) private usersRepo: Repository<User>,
     private mailService: MailService,
+    private jwtService: JwtService,
   ) { }
 
 
@@ -55,6 +58,66 @@ export class AuthService {
     };
   }
 
+  async verifyOtp(dto: VerifyOtpDto) {
+    const user = await this.usersRepo.findOne({
+      where: { email: dto.email.toLowerCase() },
+    });
+
+    if (!user) {
+      throw new BadRequestException('Invalid email or OTP');
+    }
+
+    if (user.isVerified) {
+      throw new BadRequestException('Account is already verified');
+    }
+
+    if (!user.otpCode || user.otpCode !== dto.otp) {
+      throw new BadRequestException('Invalid OTP');
+    }
+
+    if (!user.otpExpiresAt || new Date() > user.otpExpiresAt) {
+      throw new BadRequestException(
+        'OTP has expired. Please request a new one.',
+      );
+    }
+
+    const token = this.signToken(user);
+
+    await this.usersRepo.update(user.id, {
+      isVerified: true,
+      otpCode: null,
+      otpExpiresAt: null,
+    });
+
+
+    return {
+      message: 'Email verified successfully. Welcome!',
+      accessToken: token,
+    };
+  }
+
+  async resendOtp(email: string) {
+    const user = await this.usersRepo.findOne({
+      where: { email: email.toLowerCase() },
+    });
+
+    if (!user) throw new BadRequestException('No account found with this email');
+    if (user.isVerified) throw new BadRequestException('Account is already verified');
+
+    const otp = this.generateOtp();
+    const otpExpiresAt = this.otpExpiry();
+
+    await this.usersRepo.update(user.id, { otpCode: otp, otpExpiresAt });
+
+    this.mailService.sendOtp(user.email, otp, user.firstName ?? undefined).catch((err) => {
+      this.logger.error('Failed to resend OTP email', err);
+    });
+
+    return { message: 'A new OTP has been sent to your email.' };
+  }
+
+  // Helper methods
+
   private generateOtp(): string {
     return Math.floor(100000 + Math.random() * 900000).toString();
   }
@@ -63,6 +126,14 @@ export class AuthService {
     const expiry = new Date();
     expiry.setMinutes(expiry.getMinutes() + this.OTP_EXPIRY_MINUTES);
     return expiry;
+  }
+
+  private signToken(user: User): string {
+    return this.jwtService.sign({
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    });
   }
 
 }
