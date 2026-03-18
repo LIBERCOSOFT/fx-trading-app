@@ -21,6 +21,7 @@ async function bootstrap() {
       )
       .addTag('Auth', 'User registration and email verification')
       .addTag('Wallet', 'Wallet funding, balances and currency conversion')
+      .addTag('Rates', 'Real-time foreign exchange rates')
       .build();
 
     const document = SwaggerModule.createDocument(app, config);

@@ -7,13 +7,15 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { databaseConfig, jwtConfig, mailConfig } from './config';
 import { WalletModule } from './wallet/wallet.module';
 import { TransactionsModule } from './transactions/transactions.module';
+import { RatesModule } from './rates/rates.module';
+import ratesConfig from './config/rates.config';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
-      load: [databaseConfig, mailConfig, jwtConfig],
+      load: [databaseConfig, mailConfig, jwtConfig, ratesConfig],
     }),
 
     TypeOrmModule.forRootAsync({
@@ -35,7 +37,8 @@ import { TransactionsModule } from './transactions/transactions.module';
     }),
     AuthModule,
     WalletModule,
-    TransactionsModule],
+    TransactionsModule,
+    RatesModule],
   controllers: [AppController],
   providers: [AppService],
 })

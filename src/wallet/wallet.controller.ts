@@ -5,6 +5,7 @@ import { JwtAuthGuard } from 'src/common/guards/jwt.guard';
 import { FundWalletDto } from './dto/fund-wallet.dto';
 import { CurrentUser } from 'src/common/decorators/currentUser.decorator';
 import { User } from 'src/auth/entities/user.entity';
+import { Currency } from 'src/common/currency.enums';
 
 @ApiTags('Wallet')
 @ApiBearerAuth('JWT')
@@ -18,6 +19,14 @@ export class WalletController {
   @ApiResponse({ status: 200, description: 'Balances returned for all supported currencies' })
   getBalances(@CurrentUser() user: User) {
     return this.walletService.getBalances(user.id);
+  }
+
+  @Get(':currency')
+  @ApiOperation({ summary: 'Get wallet balance for a specific currency' })
+  @ApiResponse({ status: 200, description: 'Balance returned for the specified currency' })
+  @ApiResponse({ status: 400, description: 'Invalid currency code' })
+  getBalance(@CurrentUser() user: User, @Param('currency') currency: Currency) {
+    return this.walletService.getBalance(user.id, currency);
   }
 
   @Post('fund')
