@@ -8,6 +8,7 @@ import { databaseConfig, jwtConfig, mailConfig } from './config';
 import { WalletModule } from './wallet/wallet.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { RatesModule } from './rates/rates.module';
+import { TradingModule } from './trading/trading.module';
 import ratesConfig from './config/rates.config';
 
 @Module({
@@ -38,7 +39,8 @@ import ratesConfig from './config/rates.config';
     AuthModule,
     WalletModule,
     TransactionsModule,
-    RatesModule],
+    RatesModule,
+    TradingModule],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -22,9 +22,8 @@ export class FundWalletDto {
 
   @ApiPropertyOptional({
     example: 'PAYSTACK-REF-001',
-    description: 'Optional external payment reference for idempotency',
+    description: 'Mandatory external payment reference for idempotency',
   })
   @IsString()
-  @IsOptional()
-  reference?: string;
+  reference: string;
 }

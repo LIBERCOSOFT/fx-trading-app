@@ -50,6 +50,17 @@ export class Transaction {
   @Column({ type: 'decimal', precision: 20, scale: 8 })
   amount: string;
 
+  // For conversions/trades — target side
+  @Column({ type: 'enum', enum: Currency, nullable: true })
+  toCurrency: Currency | null;
+
+  @Column({ type: 'decimal', precision: 20, scale: 8, nullable: true })
+  toAmount: string | null;
+
+  // FX rate snapshot at time of trade
+  @Column({ type: 'decimal', precision: 20, scale: 8, nullable: true })
+  rate: string | null;
+
   // Balance snapshots for auditability
   @Column({ type: 'decimal', precision: 20, scale: 8 })
   balanceBefore: string;
