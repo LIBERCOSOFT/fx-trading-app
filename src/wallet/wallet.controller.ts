@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode, HttpStatus, Version } from '@nestjs/common';
 import { WalletService } from './wallet.service';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from 'src/common/guards/jwt.guard';
@@ -15,6 +15,7 @@ export class WalletController {
   constructor(private readonly walletService: WalletService) { }
 
   @Get()
+  @Version('1')
   @ApiOperation({ summary: 'Get all wallet balances for authenticated user' })
   @ApiResponse({ status: 200, description: 'Balances returned for all supported currencies' })
   getBalances(@CurrentUser() user: User) {
@@ -22,6 +23,7 @@ export class WalletController {
   }
 
   @Get(':currency')
+  @Version('1')
   @ApiOperation({ summary: 'Get wallet balance for a specific currency' })
   @ApiResponse({ status: 200, description: 'Balance returned for the specified currency' })
   @ApiResponse({ status: 400, description: 'Invalid currency code' })
@@ -30,6 +32,7 @@ export class WalletController {
   }
 
   @Post('fund')
+  @Version('1')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Fund wallet in any supported currency (defaults to NGN)' })
   @ApiResponse({ status: 200, description: 'Wallet funded successfully' })

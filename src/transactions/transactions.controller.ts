@@ -1,4 +1,4 @@
-import { Controller, Get, Param, ParseUUIDPipe, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe, Query, UseGuards, Version } from '@nestjs/common';
 import { TransactionsService } from './transactions.service';
 import { ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from 'src/common/decorators/currentUser.decorator';
@@ -14,6 +14,7 @@ export class TransactionsController {
   constructor(private readonly transactionsService: TransactionsService) { }
 
   @Get('summary')
+  @Version('1')
   @ApiOperation({ summary: 'Get transaction count summary grouped by type and status' })
   @ApiResponse({ status: 200, description: 'Summary stats returned' })
   getSummary(@CurrentUser() user: User) {
@@ -21,6 +22,7 @@ export class TransactionsController {
   }
 
   @Get(':id')
+  @Version('1')
   @ApiOperation({ summary: 'Get a single transaction by ID' })
   @ApiParam({ name: 'id', type: 'string', format: 'uuid' })
   @ApiResponse({ status: 200, description: 'Transaction detail returned' })
@@ -33,6 +35,7 @@ export class TransactionsController {
   }
 
   @Get()
+  @Version('1')
   @ApiOperation({
     summary: 'Get paginated transaction history',
     description: 'Supports filtering by type, status, currency, and date range.',

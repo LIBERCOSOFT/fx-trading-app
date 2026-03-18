@@ -7,6 +7,7 @@ import {
   Post,
   Query,
   UseGuards,
+  Version,
 } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -32,6 +33,7 @@ export class TradingController {
   constructor(private readonly tradingService: TradingService) { }
 
   @Get('preview')
+  @Version('1')
   @ApiOperation({
     summary: 'Preview conversion rate without executing a trade',
     description: 'Returns the estimated amount received for a given conversion. Rate is indicative.',
@@ -48,6 +50,7 @@ export class TradingController {
   }
 
   @Post('convert')
+  @Version('1')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Convert between any two supported currencies',
@@ -63,6 +66,7 @@ export class TradingController {
   }
 
   @Post('trade')
+  @Version('1')
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Trade currencies (NGN ↔ USD/EUR/GBP etc.)',

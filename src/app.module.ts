@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Module, NestModule, MiddlewareConsumer } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
@@ -9,6 +9,8 @@ import { WalletModule } from './wallet/wallet.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { RatesModule } from './rates/rates.module';
 import { TradingModule } from './trading/trading.module';
+import { HealthModule } from './health/health.module';
+import { RateLimitMiddleware } from './common/middleware/rate-limit.middleware';
 import ratesConfig from './config/rates.config';
 
 @Module({
@@ -36,12 +38,18 @@ import ratesConfig from './config/rates.config';
         logging: config.get('NODE_ENV') === 'development',
       }),
     }),
+    HealthModule,
     AuthModule,
     WalletModule,
     TransactionsModule,
     RatesModule,
-    TradingModule],
+    TradingModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(RateLimitMiddleware).forRoutes('*');
+  }
+}

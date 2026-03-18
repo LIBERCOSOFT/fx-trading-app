@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Query, Version } from '@nestjs/common';
 import { RatesService } from './rates.service';
 import { ApiOperation, ApiQuery, ApiResponse } from '@nestjs/swagger';
 import { Currency } from 'src/common/currency.enums';
@@ -8,6 +8,7 @@ export class RatesController {
   constructor(private readonly ratesService: RatesService) { }
 
   @Get('allrates')
+  @Version('1')
   @ApiOperation({
     summary: 'Get current FX rates for all supported currency pairs',
     description:
@@ -29,6 +30,7 @@ export class RatesController {
   }
 
   @Get('rate')
+  @Version('1')
   @ApiOperation({ summary: 'Get a single exchange rate between two currencies' })
   @ApiQuery({ name: 'from', enum: Currency, required: true })
   @ApiQuery({ name: 'to', enum: Currency, required: true })
