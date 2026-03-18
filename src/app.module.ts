@@ -36,6 +36,9 @@ import ratesConfig from './config/rates.config';
         autoLoadEntities: true,
         synchronize: config.get('NODE_ENV') !== 'production',
         logging: config.get('NODE_ENV') === 'development',
+        extra: {
+          max: 10 // Connection pool size
+        },
       }),
     }),
     HealthModule,
