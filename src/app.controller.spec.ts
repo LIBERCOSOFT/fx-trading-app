@@ -15,8 +15,8 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('should return "Welcome to the FX Trading App API! Please refer to the Swagger documentation for available endpoints and usage details."', () => {
+      expect(appController.getHello()).toBe('Welcome to the FX Trading App API! Please refer to the Swagger documentation for available endpoints and usage details.');
     });
   });
 });
