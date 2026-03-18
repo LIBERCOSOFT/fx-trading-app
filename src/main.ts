@@ -23,6 +23,7 @@ async function bootstrap() {
       .addTag('Wallet', 'Wallet funding, balances and currency conversion')
       .addTag('Rates', 'Real-time foreign exchange rates')
       .addTag('Trading', 'Currency trading operations and rate previews')
+      .addTag('Transactions', 'Transaction history and details')
       .build();
 
     const document = SwaggerModule.createDocument(app, config);
