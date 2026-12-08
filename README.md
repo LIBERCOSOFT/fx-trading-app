@@ -282,4 +282,4 @@ $ pnpm run test:cov
 ## Stay in touch
 
 - Author - [Kolapo Akinrinlola](https://www.linkedin.com/in/kolapo-akinrinlola)
-- GitHub - [https://nestjs.com](https://github.com/LIBERCOSOFT)
+- GitHub - [LIBERCOSOFT](https://github.com/LIBERCOSOFT)
